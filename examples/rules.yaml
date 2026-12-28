@@ -1,0 +1,15 @@
+# Rules for mdanon: table -> column -> strategy.
+# Strategies: keep | null | hash | name | phone | email | cccd | address
+# Columns not listed are copied unchanged. NULL values always stay NULL.
+version: 1
+tables:
+  customers:
+    full_name: name
+    email: email
+    phone: phone
+    cccd: cccd
+    address: address
+    note: "null"
+  orders:
+    customer_email: email   # same strategy => same fake value => FK still valid
+    contact_phone: phone
